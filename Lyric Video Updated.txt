@@ -1,0 +1,171 @@
+Lyric Video Updated
+# Lab 13 - Lyric Video using Turtle Graphics
+
+import turtle
+import random
+import time  # can use to pause the code while running
+
+
+def screen_setup():
+    s = turtle.getscreen()
+    s.setup(width=1.0, height=1.0, startx=None, starty=None)
+
+
+###### Define functions below here ######
+
+# Function to load lyrics from a text file
+# Return : list of lyrics as strings
+def load_lyrics():
+    lyrics = []
+    with open("lyrics.txt") as file:
+        for line in file:
+            lyrics.append(line.strip())
+    return lyrics
+
+
+# Function to draw sparkle/stars on the screen
+# Parameter : turtle -> The turtle used to draw the stars on the screen
+# Pre-condition : A turtle is passed into the function
+# Post-condition : The turtle randomly draws stars of random colors on the screen,
+#                  pen is left up at a random location
+def random_sparkles(turtle_obj):
+    turtle_obj.width(5)
+
+    for i in range(5):  # 5 stars will be drawn
+        x = random.randint(-450, 450)
+        y = random.randint(-300, 300)
+
+        r = random.randint(0, 255)
+        g = random.randint(0, 255)
+        b = random.randint(0, 255)
+
+        sz = random.randint(10, 20)
+
+        turtle_obj.fillcolor([r, 0, 0])
+        turtle_obj.pencolor([r, 0, 0])
+        turtle_obj.color([r, g, b])  # random color to draw star
+
+        turtle_obj.penup()
+        turtle_obj.goto(x, y)
+        turtle_obj.pendown()
+
+        for i in range(12):
+            turtle_obj.forward(sz)  # random size of star
+            turtle_obj.backward(sz)
+            turtle_obj.left(30)
+
+    turtle_obj.penup()
+
+
+# Reused the random_sparkles code to create a similar function,
+# but modified it to create my own shapes
+def other(turtle_obj):
+    turtle_obj.width(30)
+
+    for i in range(5):  # 5 "triangles" will be drawn
+        x = random.randint(-450, 450)
+        y = random.randint(-300, 300)
+
+        r = random.randint(0, 255)
+        g = random.randint(0, 255)
+        b = random.randint(0, 255)
+
+        sz = random.randint(10, 20)
+
+        turtle_obj.fillcolor([r, 0, 0])
+        turtle_obj.pencolor([r, 0, 0])
+        turtle_obj.color([r, g, b])  # random color to draw "triangles"
+
+        turtle_obj.penup()
+        turtle_obj.goto(x, y)
+        turtle_obj.pendown()
+
+        for i in range(3):
+            turtle_obj.forward(sz)  # random size of "triangles"
+            turtle_obj.backward(sz)
+            turtle_obj.left(30)
+
+    turtle_obj.penup()
+
+
+# Function to get input from the screen
+# Parameters : window_title -> a string to be displayed on the window pane
+#              prompt -> a string to prompt the user for input
+# Return : integer -> if the user enters an integer,
+#          float -> if the user enters a float,
+#          string -> if the user enters a string
+#          none -> if the user presses cancel on the window pane
+def getinput(window_title, prompt):
+    val = turtle.textinput(window_title, prompt)
+
+    if val is None:
+        return "quit"
+
+    try:
+        return int(val)
+    except ValueError:
+        try:
+            return float(val)
+        except ValueError:
+            return val
+
+
+### Main Code Below here #####
+
+if __name__ == "__main__":
+
+    screen_setup()
+
+    # Sets up turtle screen (do not remove this)
+    s = turtle.getscreen()
+
+    # Sets up turtle objects (do not remove this)
+    t = turtle.Turtle()
+    t_text = turtle.Turtle()
+
+    # This is needed to use RGB colors like [255, 0, 0] instead of "red"
+    turtle.colormode(255)
+
+    # Customize screen
+    # s.bgpic("6.gif")
+
+    # Customize drawing turtle
+    t.speed(10)
+    t.fillcolor("green")
+    t.pencolor("white")
+    t.width(1)
+    t.shape("circle")
+    # t.hideturtle()
+    t.penup()
+
+    # Customize text turtle
+    t_text.hideturtle()
+    t_text.penup()
+
+    list_lyrics = load_lyrics()
+
+    # GIFs replaced the original JPG images found online
+    list_photos = ["6.gif", "5.gif", "4.gif", "3.gif", "2.gif"]
+
+    user_input = getinput("Draw", "What would you like drawn on the screen?")
+
+    photo_count = 0
+
+    for line in list_lyrics:
+        s.bgpic(list_photos[photo_count % len(list_photos)])
+
+        t_text.goto(0, 100)
+        t_text.pencolor("black")
+        t_text.write(line, align="center", font=("Arial", 16, "normal"))
+
+        # time.sleep(2)
+
+        if user_input == "sparkles":
+            random_sparkles(t)
+        elif user_input == "other":
+            other(t)
+
+        t_text.clear()
+        photo_count += 1
+
+    turtle.done()
